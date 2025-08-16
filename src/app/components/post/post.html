@@ -1,0 +1,52 @@
+<div class ="post-container"> 
+    <h2>All posts are here</h2>
+    <button (click)="getAllPostsLocal()">Get All Post</button>
+      <button (click)="getLocalSinglePost()">Get Single Post</button>
+      <button (click)="createPost()"> Create Post</button>
+
+       <div *ngIf="loading">
+        <p>Loading...</p>
+       </div>
+
+      <!-- <div *ngIf="post" class="single-post"> -->
+        <div  class="single-post"> 
+       @if(post) {
+          <h3 >Single Post </h3>
+         <p>{{post?.id }}</p>
+         <p>{{post?.title}}</p>
+         <p>{{post?.body}}</p>
+         <p>{{post?.userId }}</p>
+         }   
+        
+
+      </div>
+
+    <!-- <h2>Number of post {{posts.length}}</h2> -->
+     <h2>Number of post {{posts.length}}</h2>
+     
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Content</th>
+            <th>UserId</th>
+        </tr>
+        @for (item of posts; track $index) {
+            <!-- <tr>
+                <td>{{item['id']}}</td>
+                <td>{{item['title']}}</td>
+                <td>{{item['body']}}</td>
+                <td>{{item['userId']}}</td>
+            </tr> -->
+
+            <tr>
+                <td>{{item.id}}</td>
+                <td>{{item.title}}</td>
+                <td>{{item.body}}</td>
+                <td>{{item.userId}}</td>
+            </tr>
+
+        }
+
+    </table>
+</div>

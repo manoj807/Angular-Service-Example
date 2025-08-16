@@ -1,0 +1,24 @@
+<div class="user-conainer">
+    <h2> User Details</h2>
+    <button (click)="getUsers()"> Get Users</button>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>about</th>
+        </tr>
+       
+            @for(user of users; track $index)
+            {
+                <tr>
+                <td>{{user.name}}</td>
+              <td>{{user.email}}</td>
+              <td>{{user.about}}</td>
+                </tr>
+              
+            }
+        
+          
+     
+    </table>
+</div>
